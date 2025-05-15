@@ -1,7 +1,44 @@
 ## Architecture design
 
-{ 
-Describe the design of your architecture here, e.g. using UML models (class diagrams of the domain concepts, component diagrams of the microservice artifacts, deployment diagrams, etc.) and textual explanations. 
-}
+![uml](https://github.com/user-attachments/assets/554a9402-dfb8-44d1-a4b1-881ad636ef9a)
 
-![](https://cdn.discordapp.com/attachments/1359512297831399495/1361639299250131115/uml.png?ex=6811f1ea&is=6810a06a&hm=10e1865a8914f46aea5e51ef70ff7439cfe246f42a45b3f75bfe82de1a17e6d0&)
+
+- **Entity Relationships**:
+  - A `User` owns multiple `ChargingStations`.
+  - Each `ChargingStation` can create multiple `StationOfferings`.
+  - `Users` can make `Bookings` for `StationOfferings`.
+  - `Bookings` may trigger `Payments`.
+  - `Users` receive system `Notifications`.
+  - `Roles` are assigned to `Users`.
+
+- **Entity Boundaries**:
+  - DDD aggregates are designed to ensure transactional consistency within `Booking`, `Payment`, and `ChargingStation`.
+
+
+### Component Diagram: Microservice Architecture
+
+#### Microservices
+
+| Microservice | Description | Entities |
+|--------------|-------------|----------|
+| **User Service** | Handles user registration, authentication, profile updates. | `User`, `Role` |
+| **Station Service** | Manages charging station lifecycle and offerings. | `ChargingStation`, `StationOffering` |
+| **Booking Service** | Enables searching, booking, and cancelling offerings. | `Booking` |
+| **Payment Service** | Handles payment initiation, confirmation, and refunds. | `Payment` |
+| **Notification Service** | Sends notifications triggered by system events. | `Notification`, `NotificationType` |
+
+
+### Component Interaction
+
+1. **Booking a Station**:
+   - User queries available offerings via Station Service.
+   - User books a slot via Booking Service.
+   - Booking Service contacts Payment Service to process payment.
+   - Upon success, Booking Service triggers Notification Service to confirm booking.
+
+2. **Offering a Station**:
+   - Station owner creates a station and defines offerings via Station Service.
+
+3. **User Registration**:
+   - User signs up through User Service.
+   - Notification Service sends confirmation email.
