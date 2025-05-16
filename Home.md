@@ -191,10 +191,7 @@ Short summary of the content of your application scenario (3 to 5 sentences). *L
 - **Priority**: Medium
 - **Actors/Roles**: Charging station owners, booking users
 
-### Description of the domain concepts (domain model)
 
-![SIS - Park and Charge Platform - t](https://github.com/user-attachments/assets/96a8c94d-9034-4e98-b170-9bf3e5ee4fc8)
-![SIS - Park and Charge Platform - Context mapping](https://github.com/user-attachments/assets/ae692fb0-b9fa-4cd7-8f12-9b364e3a06e3)
 
 { 
 Description of the domain concepts in the form of one or more DDD models and textual explanation (*Lab Assignment 2, Task 2.2; Lab Assignment 3; Lab Assignment 4*)
