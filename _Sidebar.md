@@ -1,7 +1,7 @@
 * [Home]()
-  * [Summary](##Summary)
-  * [Functionality](##Functionality)
+  * [Summary](#summary)
+  * [Functionality](#functionality)
     * Functional requirements
-    * [Description  of the domain concepts](###Description)
+    * [Description of the domain concepts](#Description-of-the-domain-concepts-(domain-model))
 * Architecture
 * Implementation
