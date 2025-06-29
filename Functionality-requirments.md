@@ -1,5 +1,4 @@
-# Functional requirements
-
+## Requirements
 ### User and Account Management
 
 #### FR-001: User Registration
@@ -181,11 +180,49 @@
 - **Priority**: Medium
 - **Actors/Roles**: Charging station owners, booking users
 
+## Class diagram
+![Updated_Class_Diagram](https://github.com/user-attachments/assets/ee91a042-9f95-4e59-8b89-87375bd3c7a4)
+
+#### User
+
+* **Attributes**:
+
+  * `userId`: UUID
+  * `name`, `email`, `password`: Authentication info
+* **Enum**: `Role { OWNER, CAR_USER }`
+* **Relationships**:
+
+  * `1..*` Users can **own multiple Charging Stations**
+  * `1..*` Users can **make multiple Bookings**
+
+#### Charging (Station)
+
+* **Attributes**:
+
+  * `stationId`: UUID
+  * `name`, `ownerId`, `pricePerMinute`, `latitude`, `longitude`, `availableFrom`, `availableUntil`
+* **Relationships**:
+
+  * Each station is **owned by one User** (`ownerId`)
+  * A station can have **many Bookings** over time
+
+#### Booking
+
+* **Attributes**:
+
+  * `bookingId`: UUID
+  * `userId`: UUID
+  * `stationId`: UUID
+  * `startTime`, `endTime`, `totalPrice`
+* **Relationships**:
+
+  * Each Booking is **linked to one User** (`userId`)
+  * Each Booking is for **one Charging Station** (`stationId`)
+
 
 ## **Description of the domain concepts (domain model)**
 
 ### **Bounded context**
----
 ![SIS - Park and Charge Platform - t](https://github.com/user-attachments/assets/96a8c94d-9034-4e98-b170-9bf3e5ee4fc8)
 
 ### 1. User Management Context
@@ -262,6 +299,7 @@
 - Shares analytical outputs but doesn't influence other contexts.
 
 
+## Domain-Driven Design
 ### Context mapping
 ---
 ![SIS - Park and Charge Platform - Context mapping](https://github.com/user-attachments/assets/ae692fb0-b9fa-4cd7-8f12-9b364e3a06e3)
