@@ -371,3 +371,12 @@
 
 ## Domain Exploration
 
+![image](https://github.com/user-attachments/assets/b628baa2-0040-4a0f-ac2a-240fdf9c0197)
+![image](https://github.com/user-attachments/assets/a753192b-ab3f-47c1-895c-e845de0f96cd)
+![image](https://github.com/user-attachments/assets/de9d646e-1b1d-4da5-a880-6d0b170ae6c8)
+![image](https://github.com/user-attachments/assets/a7de8840-ddc4-487a-a771-72664f146e59)
+![image](https://github.com/user-attachments/assets/f4a0e5e9-58c5-4b63-b3ac-f07d6a94894c)
+
+
+
+
