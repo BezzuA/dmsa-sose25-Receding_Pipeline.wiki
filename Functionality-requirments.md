@@ -220,10 +220,10 @@
   * Each Booking is for **one Charging Station** (`stationId`)
 
 
-## **Description of the domain concepts (domain model)**
+## Domain-Driven Design
 
 ### **Bounded context**
-![SIS - Park and Charge Platform - t](https://github.com/user-attachments/assets/96a8c94d-9034-4e98-b170-9bf3e5ee4fc8)
+![SIS - Park and Charge Platform - Copy of Bounded context v2(1)](https://github.com/user-attachments/assets/a32284a1-1410-492d-85d0-b86adb2bde45)
 
 ### 1. User Management Context
 
@@ -299,22 +299,75 @@
 - Shares analytical outputs but doesn't influence other contexts.
 
 
-## Domain-Driven Design
 ### Context mapping
 ---
-![SIS - Park and Charge Platform - Context mapping](https://github.com/user-attachments/assets/ae692fb0-b9fa-4cd7-8f12-9b364e3a06e3)
+![SIS - Park and Charge Platform - Context mapping(1)](https://github.com/user-attachments/assets/2b68886e-a9f8-4b18-972d-05f1cf8b101b)
 
-| Source        | Target        |Pattern |
-|---------------|---------------|---------|
-| Booking       | User Management | `CUS`   |
-| Booking       | Charging        | `CUS`   |
-| Booking       | Payment         | `CF`    |
-| Payment       | Booking         | `OHS`   |
-| Statistic     | Booking         | `ACL`   |
-| Statistic     | Charging        | `ACL`   |
-| Statistic     | Payment         | `ACL`   |
-| Notification  | User Management | `SK`    |
+| Source         | Target         | Pattern |
+|----------------|----------------|---------|
+| Booking        | User Management| CUS     |
+| Booking        | Charging       | CUS     |
+| Booking        | Payment        | CF      |
+| Payment        | Booking        | OHS     |
+| User Management| Booking        | SUP     |
+| Charging       | Booking        | SUP     |
+| Charging       | Statistic      | ACL     |
+| Payment        | Statistic      | ACL     |
+| Booking        | Statistic      | ACL     |
 
-{ 
-Description of the domain concepts in the form of one or more DDD models and textual explanation (*Lab Assignment 2, Task 2.2; Lab Assignment 3; Lab Assignment 4*)
-}
+
+## Tactical Design
+
+### User Management
+| Component              | Elements / Notes                                 |
+|------------------------|--------------------------------------------------|
+| **Entities**           | User, Role                                       |
+| **Value Objects**      | Password, EmailAddress                           |
+| **Aggregate Root**     | User                                             |
+| **References**         | Role                                             |
+| **Services**           | UserRegistrationService (create, validate, update) <br> AuthenticationService |
+| **Repositories**       | UserRepository (CRUD) <br> RoleRepository (lookup by ID) |
+
+### Booking
+| Component              | Elements / Notes                                 |
+|------------------------|--------------------------------------------------|
+| **Entities**           | Booking                                          |
+| **Value Objects**      | BookingDateTime, BookingStatus                   |
+| **Aggregate Root**     | Booking                                          |
+| **References**         | User, ChargingStation                            |
+| **Services**           | BookingService (create, validate, coordinate with Charging & Payment) |
+| **Repositories**       | BookingRepository (save/load by userId)          |
+
+#### Payment
+| Component              | Elements / Notes                                 |
+|------------------------|--------------------------------------------------|
+| **Entities**           | Payment                                          |
+| **Value Objects**      | Money (Amount, Currency), PaymentStatus (enum)   |
+| **Aggregate Root**     | Payment                                          |
+| **References**         | User, Booking                                    |
+| **Services**           | PaymentService (initiate, confirm, refund)       |
+| **Repositories**       | PaymentRepository                                |
+
+### Charging
+| Component              | Elements / Notes                                 |
+|------------------------|--------------------------------------------------|
+| **Entities**           | ChargingStation, StationOffering                 |
+| **Value Objects**      | Location (latitude, longitude), PowerRating, ConnectorType, availableFrom/Until |
+| **Aggregate Root**     | ChargingStation                                  |
+| **References**         | User                                             |
+| **Services**           | StationManagementService (register, update, remove) <br> OfferingService (create, update, cancel) |
+| **Repositories**       | ChargingStationRepository, StationOfferingRepository |
+
+### Statistic
+| Component              | Elements / Notes                                 |
+|------------------------|--------------------------------------------------|
+| **Entities**           | Statistic                                        |
+| **Value Objects**      | -                                                |
+| **Aggregate Root**     | Statistic                                        |
+| **References**         | ChargingStation, Booking, Payment                |
+| **Services**           | StatisticService (generate reports, usage stats) |
+| **Repositories**       | StatisticRepository                              |
+
+
+## Domain Exploration
+
