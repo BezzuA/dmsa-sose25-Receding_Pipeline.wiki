@@ -317,6 +317,7 @@
 
 
 ## Tactical Design
+![SIS_case-study](https://github.com/user-attachments/assets/1762f124-3f59-4054-a02d-e28866a2554a)
 
 ### User Management
 | Component              | Elements / Notes                                 |
