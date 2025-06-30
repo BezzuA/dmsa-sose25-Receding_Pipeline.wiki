@@ -5,180 +5,91 @@
 
 - **Unique Identifier**: FR-001
 - **Name of the Requirement**: User Registration
-- **Short Description**:
-   The system must allow new users to create an account by providing necessary personal and contact information (e.g., name, email address, password).
+- **Short Description**:  
+  The system must allow new users to create an account by providing necessary personal and contact information (e.g., name, email address, password).
 - **Priority**: High
 - **Actors/Roles**: Prospective users (car owners, charging station owners)
 
-#### FR-002: User Profile Management
+#### FR-002: Charging Station Management
 
 - **Unique Identifier**: FR-002
-- **Name of the Requirement**: User Profile Management
-- **Short Description**:
-   Users must be able to view and update their personal information, including contact details, password, and any preferences related to charging station usage.
-- **Priority**: Medium
-- **Actors/Roles**: Registered users
+- **Name of the Requirement**: Charging Station Management
+- **Short Description**:  
+  Users can create, edit, view, and delete their private charging stations within the platform.
+- **Priority**: High
+- **Actors/Roles**: Charging station owners
 
-#### FR-003: Secure Authentication and Authorization
+#### FR-003: Offer Charging Station
 
 - **Unique Identifier**: FR-003
-- **Name of the Requirement**: Secure Authentication and Authorization
-- **Short Description**:
-   The platform ensures that only authenticated users can access features. Role-based access control (e.g., Admin, Owner, General User) must be enforced to limit or grant system functionalities.
+- **Name of the Requirement**: Offer Charging Station
+- **Short Description**:  
+  Charging station owners can offer their stations for use during a freely selectable time period and price.
 - **Priority**: High
-- **Actors/Roles**: All registered users, system administrators
+- **Actors/Roles**: Charging station owners
 
-#### FR-004: Notification Management
+#### FR-004: Search for Available Stations
 
 - **Unique Identifier**: FR-004
-- **Name of the Requirement**: Notification Management
-- **Short Description**:
-   The system sends notifications (email or in-platform messages) for key events such as successful registration, password changes, and other important account-related updates.
-- **Priority**: Low (could be higher depending on messaging requirements)
-- **Actors/Roles**: All registered users
+- **Name of the Requirement**: Search for Available Stations
+- **Short Description**:  
+  Car owners can search for available charging stations based on a selected time interval and view the results on a map.
+- **Priority**: High
+- **Actors/Roles**: Car owners
 
-### Charging Station Lifecycle
-
-#### FR-005: Charging Station Registration & Maintenance
+#### FR-005: Book Charging Station
 
 - **Unique Identifier**: FR-005
-- **Name of the Requirement**: Charging Station Registration & Maintenance
-- **Short Description**:
-   Owners can register new charging stations with essential information (e.g., location, technical specs, capacity) and can modify or delete these stations.
+- **Name of the Requirement**: Book Charging Station
+- **Short Description**:  
+  Users can book a free charging station within a specified time window at the listed price. Booked slots become unavailable to others.
 - **Priority**: High
-- **Actors/Roles**: Charging station owners
+- **Actors/Roles**: Car owners
 
-#### FR-006: Charging Station Status Monitoring
+#### FR-006: View Booking Statistics
 
 - **Unique Identifier**: FR-006
-- **Name of the Requirement**: Charging Station Status Monitoring
-- **Short Description**:
-   The system must display the real-time status (in use / available) of charging stations to their respective owners.
+- **Name of the Requirement**: View Booking Statistics
+- **Short Description**:  
+  Owners can view reports showing how often each of their charging stations was booked and at what price.
 - **Priority**: Medium
 - **Actors/Roles**: Charging station owners
 
-#### FR-007: Charging Station Offering (Time & Price)
+#### FR-007: Cancel Charging Process
 
 - **Unique Identifier**: FR-007
-- **Name of the Requirement**: Charging Station Offering (Time & Price)
-- **Short Description**:
-   Charging station owners can offer a station for specified time intervals and set a fixed price for usage during those intervals, making the station bookable by other users.
-- **Priority**: High
+- **Name of the Requirement**: Cancel Charging Process
+- **Short Description**:  
+  Charging station owners must be able to cancel a charging process currently in progress.
+- **Priority**: Medium
 - **Actors/Roles**: Charging station owners
 
-#### FR-008: Charging Station Technical Specifications
+#### FR-008: Payment Handling
 
 - **Unique Identifier**: FR-008
-- **Name of the Requirement**: Charging Station Technical Specifications
-- **Short Description**:
-   Owners must be able to add or update technical information such as power rating (kW), connector type, or supported vehicle models, which can help users make informed decisions when searching.
-- **Priority**: Low
-- **Actors/Roles**: Charging station owners
+- **Name of the Requirement**: Payment Handling
+- **Short Description**:  
+  The system must process payments for booking confirmations and handle refunds if necessary.
+- **Priority**: High
+- **Actors/Roles**: Car owners, charging station owners
 
-### Search and Booking Process
-
-#### FR-009: Search for Available Charging Stations
+#### FR-009: Authentication
 
 - **Unique Identifier**: FR-009
-- **Name of the Requirement**: Search for Available Charging Stations
-- **Short Description**:
-   Users can search for charging stations based on location, time interval, and optional filters such as price range or connector type.
+- **Name of the Requirement**: Authentication
+- **Short Description**:  
+  The platform must authenticate users during login using credentials provided during registration.
 - **Priority**: High
-- **Actors/Roles**: All registered users (car owners)
+- **Actors/Roles**: All users
 
-#### FR-010: Display Free Charging Stations on a Map
+#### FR-010: Display Charging Stations on Map
 
 - **Unique Identifier**: FR-010
-- **Name of the Requirement**: Display Free Charging Stations on a Map
-- **Short Description**:
-   The platform provides a map-based view, showing stations that are currently free or are available within a user-selected time window.
+- **Name of the Requirement**: Display Charging Stations on Map
+- **Short Description**:  
+  The platform must visually display all available charging stations on a map interface.
 - **Priority**: Medium
-- **Actors/Roles**: All registered users
-
-#### FR-011: Timeslot Conflict Management
-
-- **Unique Identifier**: FR-011
-- **Name of the Requirement**: Timeslot Conflict Management
-- **Short Description**:
-   When an owner offers a station or a user attempts to book, the system must detect and prevent overlapping time intervals for the same station.
-- **Priority**: High
-- **Actors/Roles**: Charging station owners, booking users
-
-#### FR-012: Book Charging Station
-
-- **Unique Identifier**: FR-012
-- **Name of the Requirement**: Book Charging Station
-- **Short Description**:
-   Users can reserve a station for a chosen time interval if it is free. Once booked, that timeslot becomes unavailable to all other users.
-- **Priority**: High
-- **Actors/Roles**: All registered users (car owners)
-
-#### FR-013: Booking Confirmation and Notifications
-
-- **Unique Identifier**: FR-013
-- **Name of the Requirement**: Booking Confirmation and Notifications
-- **Short Description**:
-   After a successful booking, both the owner and the user must receive a confirmation. Any changes or cancellations must also trigger notifications to the relevant parties.
-- **Priority**: Medium
-- **Actors/Roles**: Charging station owners, booking users
-
-#### FR-014: Booking History and Review
-
-- **Unique Identifier**: FR-014
-- **Name of the Requirement**: Booking History and Review
-- **Short Description**:
-   The system keeps a record of all past bookings for each user and charging station. Users and owners can view and review their booking history for reference or dispute resolution.
-- **Priority**: Medium
-- **Actors/Roles**: All registered users
-
-### Charging Process and Post-Usage
-
-#### FR-015: Start & End of Charging Session
-
-- **Unique Identifier**: FR-015
-- **Name of the Requirement**: Start & End of Charging Session
-- **Short Description**:
-   The platform (or connected device) must allow the user to initiate and end the charging session within the booked time. Status should automatically update to “in use” or “free.”
-- **Priority**: Medium
-- **Actors/Roles**: Booking users, charging station owners
-
-#### FR-016: Cancel Ongoing Charging Process
-
-- **Unique Identifier**: FR-016
-- **Name of the Requirement**: Cancel Ongoing Charging Process
-- **Short Description**:
-   The system permits either the station owner or the user currently charging to cancel a charging session in progress, subject to any applicable policies (e.g., penalties).
-- **Priority**: Medium
-- **Actors/Roles**: Booking user, charging station owners
-
-#### FR-017: Usage Statistics for Owners
-
-- **Unique Identifier**: FR-017
-- **Name of the Requirement**: Usage Statistics for Owners
-- **Short Description**:
-   The platform provides statistics showing how often each station was booked, revenue generated, and other usage metrics. Owners can use these insights to optimize pricing and availability.
-- **Priority**: Medium
-- **Actors/Roles**: Charging station owners
-
-### Payment and Settlement (Optional Extension)
-
-#### FR-018: Payment Calculation and Confirmation
-
-- **Unique Identifier**: FR-018
-- **Name of the Requirement**: Payment Calculation and Confirmation
-- **Short Description**:
-   The system must calculate the cost of a booking based on the offered price and time duration, then provide a payment summary to the user before final confirmation.
-- **Priority**: Medium
-- **Actors/Roles**: Booking user, charging station owners
-
-#### FR-019: Transaction and Settlement Tracking
-
-- **Unique Identifier**: FR-019
-- **Name of the Requirement**: Transaction and Settlement Tracking
-- **Short Description**:
-   The system should keep records of all completed transactions for auditing, potential refunds, and financial reconciliation. Owners can see their revenue while users can see their expenses.
-- **Priority**: Medium
-- **Actors/Roles**: Charging station owners, booking users
+- **Actors/Roles**: Car owners
 
 ## Class diagram
 ![Updated_Class_Diagram](https://github.com/user-attachments/assets/ee91a042-9f95-4e59-8b89-87375bd3c7a4)
