@@ -92,7 +92,7 @@
 - **Actors/Roles**: Car owners
 
 ## Class diagram
-![Updated_Class_Diagram](https://github.com/user-attachments/assets/ee91a042-9f95-4e59-8b89-87375bd3c7a4)
+![FPPHJZ~1](https://github.com/user-attachments/assets/7ad5df30-57c7-4d60-81d8-63479f860585)
 
 #### User
 
