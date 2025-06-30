@@ -1,44 +1,19 @@
-## Architecture design
+## Microservices per Bounded Context
 
-![uml](https://github.com/user-attachments/assets/554a9402-dfb8-44d1-a4b1-881ad636ef9a)
+### Microservices
 
-
-- **Entity Relationships**:
-  - A `User` owns multiple `ChargingStations`.
-  - Each `ChargingStation` can create multiple `StationOfferings`.
-  - `Users` can make `Bookings` for `StationOfferings`.
-  - `Bookings` may trigger `Payments`.
-  - `Users` receive system `Notifications`.
-  - `Roles` are assigned to `Users`.
-
-- **Entity Boundaries**:
-  - DDD aggregates are designed to ensure transactional consistency within `Booking`, `Payment`, and `ChargingStation`.
+| Microservice         | Bounded Context    | Description                                                                 |
+|----------------------|--------------------|-----------------------------------------------------------------------------|
+| `user-service`       | User Management    | Handles registration, authentication, and role management.                 |
+| `charging-service`   | Charging           | Manages the lifecycle of charging stations and offerings.                  |
+| `booking-service`    | Booking            | Coordinates the booking of stations, status updates, and validations.      |
+| `payment-service`    | Payment            | Processes payments for booked sessions. Supports confirmation and refunds. |
+| `statistic-service`  | Statistic          | Aggregates data from bookings, payments, and stations for reporting.       |
 
 
-### Component Diagram: Microservice Architecture
+### Inter-Service Integration
+Integration was planned using the following Spring Cloud patterns:
 
-#### Microservices
-
-| Microservice | Description | Entities |
-|--------------|-------------|----------|
-| **User Service** | Handles user registration, authentication, profile updates. | `User`, `Role` |
-| **Station Service** | Manages charging station lifecycle and offerings. | `ChargingStation`, `StationOffering` |
-| **Booking Service** | Enables searching, booking, and cancelling offerings. | `Booking` |
-| **Payment Service** | Handles payment initiation, confirmation, and refunds. | `Payment` |
-| **Notification Service** | Sends notifications triggered by system events. | `Notification`, `NotificationType` |
-
-
-### Component Interaction
-
-1. **Booking a Station**:
-   - User queries available offerings via Station Service.
-   - User books a slot via Booking Service.
-   - Booking Service contacts Payment Service to process payment.
-   - Upon success, Booking Service triggers Notification Service to confirm booking.
-
-2. **Offering a Station**:
-   - Station owner creates a station and defines offerings via Station Service.
-
-3. **User Registration**:
-   - User signs up through User Service.
-   - Notification Service sends confirmation email.
+- **Service Discovery**: via **Eureka Server**
+- **Central Configuration**: via **Spring Cloud Config**
+- **Circuit Breaker**: via **Resilience4j**
