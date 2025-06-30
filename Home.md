@@ -43,3 +43,9 @@ Core Functionalities:
 | **Docker**               | Containerization and service isolation                         |
 | **Postman / Swagger**    | API testing and documentation                                  |
 
+## Team members
+- Yanal Al Halabi
+- Konstantin Smirnov
+- Anna Bezuhla
+- Sarvar Abdurakhimov
+- Averest Osman
